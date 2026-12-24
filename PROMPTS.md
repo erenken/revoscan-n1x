@@ -96,3 +96,70 @@ public comment on issue #1 at the URL above. Do not open a new
 issue. Return the comment link. If you cannot post, give me
 the approved Markdown and the issue link so I can paste it.
 ~~~
+
+## 5. Reproduce the complete N1X compatibility experiment
+
+~~~text
+Reproduce the Revo Scan N1X compatibility experiment on my
+Windows computer. Implement and test the necessary changes in
+local test copies. Read AGENTS.md, FINDINGS.md and TESTING.md at
+https://github.com/erenken/revoscan-n1x before starting.
+
+1. Establish a baseline
+Check my OS, GPU, driver, scanner and exact Revo Scan build.
+Verify the original DLL signatures and SHA-256 hashes. Compare
+them with the reference build. Run the x64 CUDA diagnostic and
+compare its results with one launch of the original app.
+If the current app already works, skip unnecessary changes.
+
+2. Protect the original
+Explain the changes, risks and rollback before editing. Close
+Revo Scan, back up shared settings and create a separate local
+test copy. Use disposable projects. Keep the signed installation
+and system security settings intact. Never reuse another build's
+offsets. Keep vendor binaries and extracted GPU code local.
+
+3. Implement and test device selection first
+Compare the raw CUDA query with the filtered device list in
+common.dll. If the integrated flag excludes my N1X, change only
+that eligibility decision for this GPU in the test copy. Keep
+the NVIDIA and capability checks. Verify that the app selects
+the correct CUDA device ID. Leave RPAGPUAlgorithm.dll unchanged
+for this first test. If the cause differs, explain the evidence
+before making a different change.
+
+4. Create a PowerShell launcher for each test copy
+Check that Revo Scan is closed and the expected files exist.
+Start the test EXE with its own folder as the working directory.
+Support -WhatIf and show me the exact command to run.
+
+5. Test a short scan
+Have me connect the scanner, select GPU acceleration in Options
+and scan a small object. Wait for my results if physical input
+is needed. Check the same session's logs for CUDA selection,
+preview, frame count, fusion and errors. If this works, keep
+the selection-only build and skip step 6.
+
+6. Address confirmed CUDA kernel failures
+Check the normal runtime path, native targets and PTX fallback.
+A direct module load error alone is inconclusive. If the app
+has a confirmed architecture mismatch, use the local NVIDIA
+driver to link the available PTX for my GPU. Verify the image,
+function names and loads before integrating the linked image
+into RPAGPUAlgorithm.dll in a second isolated copy. Preserve
+the selection-only copy. Repeat the same scan with the second
+launcher. If you cannot verify compatibility, stop and explain
+what is missing.
+
+7. Compare and report
+Compare the original and test builds. Check the fused geometry
+and reopen an export if available. Separate benchmark FPS from
+capture speed and kernel loading from actual GPU execution.
+Report untested steps, failures and how to restore my settings.
+
+Draft a sanitized compatibility report using the repo template.
+Show it to me first. Only after I approve, post a comment at
+https://github.com/erenken/revoscan-n1x/issues/1
+and return the comment link. If posting is unavailable, give
+me the approved Markdown and the issue link.
+~~~
