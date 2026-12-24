@@ -73,13 +73,26 @@ vendor code into a public repository.
 
 ## 4. Turn my test into a useful report
 
-~~~text
-Compare my CPU and GPU runs using the same object and settings.
-Separate benchmark FPS from capture speed. Note missing evidence,
-visual defects and depth timeouts in either mode.
+Share your results in [the compatibility thread (issue #1)](https://github.com/erenken/revoscan-n1x/issues/1) so others can compare setups.
 
-Draft a short compatibility report with my software versions,
-which change was tested, and numeric results. Strip usernames,
-paths, timestamps, device serials, project identifiers and
-images. Show me the draft without posting it.
+~~~text
+Draft a short compatibility report for this GitHub issue:
+https://github.com/erenken/revoscan-n1x/issues/1
+
+Include my computer, OS, GPU, driver, Revo Scan version,
+scanner, firmware, connection and scan mode. Describe which
+build or changes I tested and whether CUDA was selected.
+
+Compare CPU and GPU runs if I used the same object and settings.
+Separate benchmark FPS from capture speed. Include preview,
+frame count, fusion, export, defects, timeouts and recovery.
+Mark missing results as unverified.
+
+Remove usernames, paths, timestamps, serial numbers and project
+identifiers. Leave out raw logs, images and binaries.
+
+Show me the draft for review. Once I approve it, post it as a
+public comment on issue #1 at the URL above. Do not open a new
+issue. Return the comment link. If you cannot post, give me
+the approved Markdown and the issue link so I can paste it.
 ~~~
