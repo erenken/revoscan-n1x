@@ -1,0 +1,10 @@
+*.dll
+*.log
+*.cfg
+*.cubin
+*.ptx
+*.revox
+*.pdb
+*.zip
+*.exe
+!RevoCudaCheck.exe
